@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the learning case definitions, scoring and deterministic waveform generation in `src/lib/ecg-game.ts`, independent of React, so clinical rules remain testable.
+- The home route hosts the simulation and session-only progress; do not imply that scores persist across reloads without adding durable storage.
+- Draw waveform illustrations as SVG and clearly label them schematic, because they are not calibrated clinical ECG recordings.
+- Keep the interface Hebrew and RTL, and use LTR only for ECG monitor values and brand lettering to preserve correct numeric reading.
+- Clinical questions reference uploaded teaching materials, omit drug doses, and distinguish educational content from current treatment protocols.
+- Theme colors belong to semantic oklch tokens in `src/styles.css`; the app does not need a 3D engine for its interactive simulation format.
